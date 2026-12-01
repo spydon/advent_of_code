@@ -3,3 +3,5 @@ include: package:lints/recommended.yaml
 analyzer:
   exclude:
     - unusedimport
+    - build/**
+    - web/**
