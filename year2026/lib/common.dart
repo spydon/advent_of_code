@@ -42,6 +42,11 @@ extension ListExtension<T> on List<T> {
   }
 
   bool containsAll(Iterable other) => other.every(contains);
+
+  T randomElement() {
+    final random = Random();
+    return this[random.nextInt(length)];
+  }
 }
 
 extension StringListExtension on List<String> {
@@ -268,6 +273,30 @@ extension MatrixExtensions<T> on List<List<T>> {
       print('$line ${l.join('')}');
       line++;
     }
+  }
+
+  List<List<T>> flipHorizontally() {
+    return map((row) => row.reversed.toList()).toList();
+  }
+
+  List<List<T>> flipVertically() {
+    return reversed.toList();
+  }
+
+  List<List<T>> rotate() {
+    if (isEmpty) {
+      return [];
+    }
+    final numRows = length;
+    final numCols = first.length;
+    final rotatedList = List.generate(numCols, (i) => <T>[]);
+    for (var i = 0; i < numRows; i++) {
+      for (var j = 0; j < numCols; j++) {
+        rotatedList[j].add(this[numRows - 1 - i][j]);
+      }
+    }
+
+    return rotatedList;
   }
 }
 
