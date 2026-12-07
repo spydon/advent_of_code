@@ -6,15 +6,17 @@ environment:
   sdk: '>=3.14.0 <4.0.0'
 
 dependencies:
+  advance_math: ^5.8.2
   a_star_algorithm: ^0.4.1
   calc: ^0.2.1
   collection: any
   collection_ext: any
   dijkstra: ^0.0.4
-  directed_graph: ^1.2.0
+  directed_graph: ^1.3.0
   meta: any
   vector_math: any
   z3: ^0.1.0
 
 dev_dependencies:
   flame_lint: ^1.4.4
+  test: any
